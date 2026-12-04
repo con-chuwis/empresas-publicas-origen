@@ -1,0 +1,30 @@
+Package: empresaspublicasorigen
+Type: Project
+Title: Las Empresas Públicas de Bolivia según su Origen: Cifras y Gráficos Reproducibles
+Version: 0.1.0
+Description: Baja el Reporte Centralizador Anual de la OFEP (balances 2006-2025 y
+    créditos de las empresas públicas del nivel central de Bolivia) y el IPC del INE,
+    clasifica a cada empresa por su origen (históricas, nacionalizadas, filiales nuevas,
+    las que reemplazaron a un privado y las creadas desde cero), calcula su resultado
+    operativo, la serie 2015-2025 en bolivianos de 2025 y sus créditos del BCB y del
+    FINPRO, reproduce las cifras y los gráficos del artículo de Con Chuwis "El Estado
+    gana con las empresas que nacionalizó y pierde con las que creó" y genera el informe
+    de metodología. No es un paquete: es un proyecto con un punto de entrada (run.R);
+    este archivo solo declara las dependencias.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Language: es
+Depends: R (>= 4.1.0)
+Imports:
+    curl,
+    digest,
+    ggplot2,
+    knitr,
+    ragg,
+    readxl,
+    rmarkdown,
+    systemfonts,
+    testthat
+Suggests:
+    renv
+SystemRequirements: Quarto (>= 1.4) para renderizar el informe

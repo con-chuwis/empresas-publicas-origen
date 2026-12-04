@@ -1,0 +1,249 @@
+---
+title: "Las empresas públicas según su origen"
+subtitle: "Metodología reproducible de Con Chuwis para el artículo &#34;El Estado gana con las empresas que nacionalizó y pierde con las que creó&#34;"
+lang: es
+date: today
+from: markdown-smart
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+    number-sections: true
+    df-print: kable
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: preparar
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r}
+#| label: calcular
+for (f in list.files("R", pattern = "\\.R$", full.names = TRUE)) source(f, encoding = "UTF-8")
+res <- calcular("datos")
+cif <- cifras_articulo(res)
+cc <- concordancia(cif)
+cr <- crudos_como_referencia()
+man <- verificar_manifiesto("datos/crudo")
+fuentes <- leer_manifiesto("datos/crudo")
+fuentes <- fuentes[!duplicated(fuentes$archivo, fromLast = TRUE), ]
+ev <- res$evaluacion
+c_ <- function(clave, d = 0) num(cif$valor[cif$clave == clave], d)
+perdida_total <- -sum(ev$resultado_operativo[ev$resultado_operativo < 0])
+n_rojo <- sum(ev$resultado_operativo < 0)
+seis_rojo <- ev[ev$cierre_anunciado & ev$resultado_operativo < 0, ]
+seis_rojo <- seis_rojo[order(seis_rojo$resultado_operativo), ]
+tabla <- function(x) knitr::kable(x, format.args = list(big.mark = ".", decimal.mark = ","), row.names = FALSE)
+```
+
+**En corto.** El artículo
+[El Estado gana con las empresas que nacionalizó y pierde con las que creó](https://conchuwis.com/empresas-publicas-cerrar/)
+compara las empresas públicas de Bolivia según de dónde vienen. Las `r c_("nac.n")` que el Estado nacionalizó entre 2006
+y 2014 ganaron Bs `r c_("nac.op")` millones con su operación en 2025; las `r c_("cre.n")` que creó desde cero perdieron
+Bs `r c_("cre.perdida")` millones. De 2015 a 2025, en bolivianos de 2025, las primeras ganaron Bs `r c_("serie.nac_suma")`
+millones y las segundas perdieron Bs `r c_("serie.cre_suma")` millones. Este informe se genera con el código del
+repositorio a partir de los archivos originales de la OFEP y del INE (cada uno con su sha256) y reproduce las
+**`r sum(cc$coincide)` de `r nrow(cc)` cifras** del artículo dentro de la tolerancia declarada (sección
+[-@sec-concordancia]).
+
+# Fuentes
+
+- **OFEP, "Reporte Centralizador Anual"** (septiembre de 2026). La Oficina Técnica para el Fortalecimiento de la
+  Empresa Pública publica en un XLSX el balance y el estado de resultados de 2006 a 2025 de las 67 empresas públicas del
+  nivel central (hoja *Reporte-Financiero*) y tres hojas de créditos: desembolsos y pagos por crédito
+  (*Creditos_desembolsos_pagos_retr*), cuotas programadas de mayo a diciembre de 2026 (*cred_proximos_pagos_todos*) y
+  cuotas vencidas (*Creditos vencidos Desagregado*). Las dos primeras van en bolivianos; la de vencidos, en millones.
+- **INE, Índice de Precios al Consumidor**, serie histórica empalmada (Base 2016=100), cuadro 1.1 (índice mensual).
+- **Catálogo de empresas** (`datos/curado/empresas.csv`): para cada una de las 67 empresas, qué hace, su rubro y su
+  nivel (matriz, filial o independiente) según la OFEP, su origen, el año, la norma y el gobierno de su creación, y el
+  enlace a la fuente (casi siempre la norma en la Gaceta Oficial de Bolivia). Lo armó Con Chuwis con la Gaceta Oficial,
+  la Ley 466 de la Empresa Pública y los sitios de las empresas.
+- **Anuncio de cierres** (`datos/curado/cierres_2026-12-02.csv`): las seis empresas cuyo cierre anunció el Gobierno el 2
+  de diciembre de 2026 (ABI): `r paste(res$cierres$nombre, collapse = ", ")`.
+
+Los archivos originales están en `datos/crudo/`, con su dirección, la fecha de captura y su sha256 en
+`datos/crudo/fuentes.csv`. `Rscript run.R` los baja de nuevo y `Rscript run.R --sin-red` usa los guardados.
+
+```{r}
+#| label: tabla-fuentes
+tabla(data.frame(Archivo = fuentes$archivo, Captura = fuentes$fecha_captura,
+                 sha256 = paste0(substr(fuentes$sha256, 1, 16), "…"),
+                 Verificado = ifelse(man$ok[match(fuentes$archivo, man$archivo)], "sí", "no")))
+```
+
+# Método
+
+## El origen de cada empresa
+
+Cada empresa está en uno de cinco orígenes, las capas en que el Estado fue sumando empresas:
+
+1. **Históricas** (antes de 2006): YPFB (1936), COMIBOL (1952), ENDE (1962), Entel (1965) y empresas militares, de puertos
+   o de medios, como COFADENA, TAB o Bolivia TV.
+2. **Nacionalizadas** (2006-2014): las capitalizadas en los años 90 o privadas que el Estado recuperó por decreto: las
+   petroleras, Entel, las generadoras y distribuidoras de electricidad, la fundidora de Vinto y la mina de Colquiri.
+3. **Filiales nuevas** que las corporaciones crearon o compraron después.
+4. **Las que reemplazaron a un privado**: no compraron una empresa, se quedaron con su mercado. La Gestora, que recibió
+   por ley a los afiliados y los fondos de las AFP en 2023; DAB, los depósitos de aduana de una concesionaria a la que la
+   Aduana le rescindió el contrato en 2008; y BoA, que llenó el hueco del LAB y de AeroSur. BoA es la única de las tres
+   sin una norma que le pasara ese mercado: lo ocupó cuando el LAB y AeroSur dejaron de volar.
+5. **Creadas desde cero** (desde 2006): EMAPA, las fábricas de papel, cartón y cemento, la azucarera de San
+   Buenaventura, Mi Teleférico, YLB y, ya con Luis Arce, seis empresas más entre 2022 y 2024.
+
+```{r}
+#| label: tabla-origenes
+e <- res$empresas[res$empresas$sigla %in% res$balances$sigla, ]
+o <- as.data.frame(table(factor(e$origen, levels = ORIGENES), e$nivel == "matriz"))
+o <- stats::reshape(o, idvar = "Var1", timevar = "Var2", direction = "wide")
+tabla(data.frame(Origen = o$Var1, Empresas = o$Freq.FALSE + o$Freq.TRUE, `De ellas, matrices` = o$Freq.TRUE,
+                 check.names = FALSE))
+```
+
+## Resultado operativo
+
+Se compara el **resultado operativo** (`CAL_UTILIDAD_OPERATIVA` de la OFEP): lo que la empresa gana o pierde con su
+negocio antes de intereses, impuestos y otros ingresos. Cuando es negativo, es su déficit operativo. No se usa la
+utilidad final porque puede incluir transferencias del Tesoro: EMAPA, por ejemplo, pierde con su operación y termina el
+año en positivo gracias a sus otros ingresos.
+
+## Qué empresas entran
+
+- **Último balance** de cada empresa: 2025 (B-Agro, 2024). Entel Bolivia SAC, la filial de Entel en Perú, no tiene
+  balance desde 2020 y queda fuera; quedan `r nrow(ev)` empresas.
+- **Sin las cuatro matrices** (YPFB, ENDE, COMIBOL y Entel) en las comparaciones por origen: su balance incluye parte de
+  lo de sus filiales y sumarlas contaría dos veces.
+- Una fila de la OFEP con todas las cuentas en cero o vacías es un año en que la empresa no existía o no reportó, y se
+  descarta.
+- "Nunca vendió": menos de Bs 100.000 de ingresos operativos en todos sus años.
+
+## La serie 2015-2025
+
+Para cada origen se suma el resultado operativo de sus empresas, año por año. Cada año suma a las empresas que existían
+(las creadas desde cero eran menos en 2015). La serie empieza en 2015 porque la base de la OFEP trae a las nacionalizadas
+desde 2006, también los años en que todavía eran privadas, y las últimas pasaron al Estado entre 2012 y 2014.
+
+Todo va en **bolivianos de 2025**: el monto de cada año se multiplica por el IPC promedio de 2025 y se divide por el IPC
+promedio de ese año (media simple de los 12 meses del cuadro 1.1 del INE).
+
+```{r}
+#| label: tabla-ipc
+ia <- res$ipc_anual[res$ipc_anual$anio %in% SERIE_ANIOS, ]
+tabla(data.frame(Año = as.character(ia$anio), `IPC promedio (2016=100)` = num(ia$ipc_promedio, 2),
+                 `Factor a Bs de 2025` = num(factor_real(ia$anio, res$ipc_anual), 4), check.names = FALSE))
+```
+
+## Créditos del Banco Central y cuotas
+
+Se suman los créditos cuyo acreedor es el **BCB** (créditos directos) o el **FINPRO**, su fondo para empresas
+productivas: monto desembolsado y capital pagado (hoja de desembolsos) y cuotas programadas de mayo a diciembre de 2026
+(hoja de próximos pagos). "Devolvió el X %" es el capital pagado sobre el desembolsado. Las cuotas de mayo a diciembre de
+2026 se suman para todas las empresas con balance reciente, matrices incluidas.
+
+## Rubros
+
+El rubro de cada empresa es el sector que le asigna la OFEP. Los rubros "tradicionales" del Estado son la minería, el
+petróleo y gas, la electricidad y las telecomunicaciones.
+
+## Redondeo
+
+Los montos por empresa se redondean a centésimas de millón (los créditos y las cuotas, a décimas), como en la tabla
+`salida/empresas.csv`, y las sumas del artículo se hacen sobre esos valores. La serie por origen se suma sin redondear.
+
+# Las cifras del artículo
+
+Cada cifra del texto, con la que calcula este código. Las pérdidas van en positivo, como las dice el texto.
+
+```{r}
+#| label: tabla-cifras
+tabla(data.frame(Cifra = cc$descripcion, Unidad = cc$unidad, `En el artículo` = cc$publicado,
+                 `Calculada aquí` = ifelse(cc$unidad == "año", as.character(cc$valor_r),
+                                           ifelse(cc$valor_r == round(cc$valor_r), num(cc$valor_r), num(cc$valor_r, 2))),
+                 Coincide = ifelse(cc$coincide, "sí", "no"), check.names = FALSE))
+```
+
+Dos datos de contexto para leer el 2,9 %: `r n_rojo` empresas perdieron con su operación en su último balance (matrices
+incluidas) y entre todas perdieron Bs `r num(perdida_total)` millones. Las seis que se cierran perdieron Bs
+`r c_("op.seis", 1)` millones, la suma de las que tuvieron pérdida operativa
+(`r paste(seis_rojo$nombre, ": Bs ", num(-seis_rojo$resultado_operativo, 2), " millones", sep = "", collapse = "; ")`); las
+otras `r 6 - nrow(seis_rojo)` no la tuvieron.
+
+# Los gráficos
+
+![Las 67 empresas públicas por rubro. En oscuro, las cuatro corporaciones.](../salida/figuras/rubros-empresas.png)
+
+![Cada empresa, en la fila de su origen: posición = resultado operativo del último balance; área = ventas.](../salida/figuras/origen-empresas.png)
+
+![Resultado operativo de cada origen, 2015-2025, en millones de bolivianos de 2025.](../salida/figuras/origen-anios.png)
+
+![Las que más pierden frente a la lista de cierres del 2 de diciembre de 2026.](../salida/figuras/perdidas-y-cierres.png)
+
+Los gráficos del artículo son interactivos y permiten mostrar también a las históricas y a las filiales nuevas; aquí
+van en su vista por omisión. La serie completa, con los cinco orígenes, está en `salida/origenes.csv`.
+
+```{r}
+#| label: tabla-serie
+s <- res$serie
+s$o <- names(ORIGENES)[match(s$origen, ORIGENES)]
+w <- stats::reshape(s[, c("anio", "o", "resultado_operativo_real")], idvar = "anio", timevar = "o", direction = "wide")
+names(w) <- sub("resultado_operativo_real.", "", names(w), fixed = TRUE)
+tabla(data.frame(Año = as.character(w$anio), Históricas = num(w$historicas), Nacionalizadas = num(w$nacionalizadas),
+                 `Filiales nuevas` = num(w$filiales), `Reemplazaron a un privado` = num(w$reemplazo),
+                 `Creadas desde cero` = num(w$creadas), check.names = FALSE))
+```
+
+# Concordancia {#sec-concordancia}
+
+`datos/referencia/cifras_articulo.csv` guarda cada cifra como se publicó y el valor del cálculo con que se publicó el
+artículo. La **tolerancia declarada** es media unidad de la cifra publicada: 0,5 para "Bs 618 millones", 0,05 para
+"2,9 %". Una cifra coincide si la diferencia con el valor de referencia no pasa de esa tolerancia y si, redondeada como en
+el texto, es lo publicado. La comparación es estricta solo con los mismos archivos originales
+(`datos/referencia/crudos.csv`); `r if (cr$iguales) "es el caso de este informe" else paste("este informe usa archivos distintos:", paste(cr$distintos, collapse = ", "))`.
+
+```{r}
+#| label: diferencias
+d <- cc[abs(cc$diferencia) > 1e-4, ]
+```
+
+Resultado: **`r sum(cc$coincide)` de `r nrow(cc)` cifras coinciden**. `r nrow(cc) - nrow(d)` son iguales a la
+diezmilésima; entre ellas, las sumas de la serie en bolivianos de 2025 difieren en cienmilésimas de millón porque el
+cálculo original leyó el IPC redondeado a seis decimales. Las diferencias mayores, todas dentro de la tolerancia:
+
+```{r}
+#| label: tabla-diferencias
+tabla(data.frame(Cifra = d$clave, `En el artículo` = d$publicado, Referencia = num(d$valor_referencia, 4),
+                 Aquí = num(d$valor_r, 4), Diferencia = num(d$diferencia, 4), check.names = FALSE))
+```
+
+- El crédito a las nacionalizadas da Bs 1.107,9 millones aquí y 1.108,0 en el cálculo original. La diferencia es un doble
+  redondeo del cálculo original: el crédito de ENDE Corani (Bs 328,54997 millones) se redondeó primero a miles de
+  bolivianos (328,550) y después a décimas de millón (328,6); aquí se redondea una sola vez (328,5). Las dos versiones se
+  publican como "Bs 1.108 millones".
+
+# Límites
+
+- Los balances de 2025 los reportan las empresas a la OFEP y no todos están auditados. En YPFB Chaco, la OFEP y los
+  estados que la empresa entrega a la ASFI, el regulador financiero, no coinciden para 2025.
+- Una pérdida operativa no dice si la empresa cumple una función pública: no hay datos públicos de empleo, de calidad
+  del servicio ni de a quién llega cada subsidio.
+- El resultado operativo incluye la depreciación (el desgaste de plantas, equipos e infraestructura), que la OFEP no
+  publica por empresa. Pesa más en las que tienen mucha infraestructura: en Mi Teleférico es casi toda su pérdida de Bs
+  `r c_("op.teleferico")` millones en 2025.
+- La OFEP no dice a qué fecha cortan los desembolsos y pagos de su hoja de créditos (el archivo es de septiembre de 2026).
+- El origen de cada empresa es una clasificación de Con Chuwis, con la norma de creación o nacionalización como fuente
+  (`datos/curado/empresas.csv`). Cambiar de grupo a una empresa cambia las sumas: el catálogo está para revisarlo.
+
+# Cómo verificarlo
+
+```bash
+Rscript run.R --sin-red                              # con los archivos de datos/crudo/
+Rscript run.R                                        # baja de nuevo la OFEP y el INE
+Rscript -e 'testthat::test_dir("tests/testthat")'    # pruebas, sin red
+```
+
+`run.R` verifica el sha256 de cada archivo original, calcula, escribe `salida/` (una fila por empresa en
+`empresas.csv`, la serie en `origenes.csv`, el IPC en `ipc_anual.csv`, los créditos en `creditos_bcb_finpro.csv`, las
+cifras en `cifras.csv` y su comparación en `concordancia.csv`), dibuja las figuras y renderiza este informe.

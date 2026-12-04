@@ -1,0 +1,48 @@
+"clave","descripcion","unidad","publicado","valor_referencia","valor_r","diferencia","tolerancia","coincide"
+"op.ende_transmision","Ganancia operativa de ENDE Transmisión en 2025","millones de Bs","618",618.13,618.13,0,0.5,TRUE
+"op.ylb","Pérdida operativa de YLB en 2025","millones de Bs","235",234.91,234.91,0,0.5,TRUE
+"ylb.anios","Años con balance de YLB (2017-2025)","años","9",9,9,0,0.5,TRUE
+"ylb.rojo","Años en que YLB perdió con su operación","años","8",8,8,0,0.5,TRUE
+"nac.n","Empresas nacionalizadas (sin matrices)","empresas","19",19,19,0,0.5,TRUE
+"nac.op","Resultado operativo de las nacionalizadas en su último balance","millones de Bs","1.960",1959.94,1959.94,0,0.5,TRUE
+"cre.n","Empresas creadas desde cero","empresas","25",25,25,0,0.5,TRUE
+"cre.perdida","Pérdida operativa de las creadas desde cero en su último balance","millones de Bs","2.121",2121.01,2121.01,0,0.5,TRUE
+"seis.creadas","De los seis cierres anunciados, cuántas son creadas desde cero","empresas","6",6,6,0,0.5,TRUE
+"op.seis","Pérdida operativa de las seis empresas que se cierran, último balance","millones de Bs","76",76.2,76.2,0,0.5,TRUE
+"op.seis_pct","Esa pérdida, como parte de lo que perdieron todas las empresas en rojo","%","2,9",2.938115,2.93811451706188,-4.8293811483191e-07,0.05,TRUE
+"seis.de_arce","De los seis cierres, creadas por el gobierno de Luis Arce","empresas","5",5,5,0,0.5,TRUE
+"seis.nunca_vendieron","De los seis cierres, cuántas nunca vendieron nada","empresas","4",4,4,0,0.5,TRUE
+"seis.sin_ventas_patrimonio","Patrimonio de las cuatro que nunca vendieron","millones de Bs","764",763.67,763.67,0,0.5,TRUE
+"ofep.empresas","Empresas públicas del nivel central en el reporte de la OFEP","empresas","67",67,67,0,0.5,TRUE
+"matrices","Corporaciones (matrices): YPFB, ENDE, COMIBOL y Entel","empresas","4",4,4,0,0.5,TRUE
+"filiales","Filiales de las cuatro corporaciones","empresas","27",27,27,0,0.5,TRUE
+"sector.n","Rubros (sector que asigna la OFEP)","rubros","12",12,12,0,0.5,TRUE
+"sector.tradicionales","Empresas en minería, petróleo y gas, electricidad y telecomunicaciones","empresas","38",38,38,0,0.5,TRUE
+"serie.anios","Años de la serie, 2015-2025","años","11",11,11,0,0.5,TRUE
+"serie.nac_positivos","Años en que las nacionalizadas, sumadas, ganaron con su operación","años","11",11,11,0,0.5,TRUE
+"serie.cre_negativos","Años en que las creadas desde cero, sumadas, perdieron con su operación","años","11",11,11,0,0.5,TRUE
+"serie.nac_suma","Ganancia operativa de las nacionalizadas, 2015-2025","millones de Bs de 2025","27.544",27543.749747,27543.7497238705,-2.3129498003982e-05,0.5,TRUE
+"serie.cre_suma","Pérdida operativa de las creadas desde cero, 2015-2025","millones de Bs de 2025","12.857",12856.984833,12856.984822759,-1.02410067484016e-05,0.5,TRUE
+"op.ypfb_chaco","Pérdida operativa de YPFB Chaco en 2025","millones de Bs","336",336.18,336.18,0,0.5,TRUE
+"op.vinto","Pérdida operativa de la fundidora de Vinto en 2025","millones de Bs","21",20.93,20.93,0,0.5,TRUE
+"cre.ganan","Creadas desde cero que ganaron con su operación en su último balance","empresas","5",5,5,0,0.5,TRUE
+"cre.mayor_ganancia","La mayor ganancia operativa entre las creadas desde cero","millones de Bs","19",19.13,19.13,0,0.5,TRUE
+"op.editorial","Ganancia operativa de la Editorial del Estado en 2025","millones de Bs","19",19.13,19.13,0,0.5,TRUE
+"op.epcoro","Pérdida operativa de EPCORO en 2025","millones de Bs","237",237.45,237.45,0,0.5,TRUE
+"gestora.primer_anio","Primer año con balance de la Gestora","año","2016",2016,2016,0,0.5,TRUE
+"gestora.anios_antes","Años con balance de la Gestora hasta 2021","años","6",6,6,0,0.5,TRUE
+"gestora.rojo_antes","De ellos, años en que perdió con su operación","años","6",6,6,0,0.5,TRUE
+"gestora.op_2023","Ganancia operativa de la Gestora en 2023","millones de Bs","101",100.972189,100.9721888,-2.0000000233722e-07,0.5,TRUE
+"gestora.op_2024","Ganancia operativa de la Gestora en 2024","millones de Bs","114",113.805841,113.80584051,-4.8999999080479e-07,0.5,TRUE
+"gestora.op_2025","Ganancia operativa de la Gestora en 2025","millones de Bs","108",108.144464,108.14446368,-3.19999998055209e-07,0.5,TRUE
+"boa.rojo_2018_2021","Años de 2018 a 2021 en que BoA perdió con su operación","años","4",4,4,0,0.5,TRUE
+"serie.ree_positivos","Años de 2015 a 2025 en que las que reemplazaron a un privado, sumadas, ganaron","años","5",5,5,0,0.5,TRUE
+"cre.bcb","Créditos del BCB y del FINPRO desembolsados a las creadas desde cero","millones de Bs","14.478",14478.1,14478.1,-1.81898940354586e-12,0.5,TRUE
+"nac.bcb","Créditos del BCB y del FINPRO desembolsados a las nacionalizadas","millones de Bs","1.108",1108,1107.9,-0.099999999999909,0.5,TRUE
+"ylb.bcb","Créditos del BCB y del FINPRO desembolsados a YLB","millones de Bs","6.168",6168.4,6168.4,0,0.5,TRUE
+"ylb.devuelto","Capital que YLB devolvió de esos créditos","%","10",10.2,10.2,0,0.5,TRUE
+"ecebol.bcb","Créditos del BCB y del FINPRO desembolsados a Ecebol","millones de Bs","4.261",4261.4,4261.4,0,0.5,TRUE
+"ecebol.devuelto","Capital que Ecebol devolvió de esos créditos","%","6",6,6,0,0.5,TRUE
+"op.ecebol","Pérdida operativa de Ecebol en 2025","millones de Bs","58",57.74,57.74,0,0.5,TRUE
+"costo.cuotas_bcb_2026","Cuotas de mayo a diciembre de 2026 de las empresas públicas con el BCB y el FINPRO","millones de Bs","2.519",2518.6,2518.6,4.54747350886464e-13,0.5,TRUE
+"op.teleferico","Pérdida operativa de Mi Teleférico en 2025","millones de Bs","211",210.86,210.86,0,0.5,TRUE
