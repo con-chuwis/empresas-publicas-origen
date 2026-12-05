@@ -91,7 +91,7 @@ que se calculó el artículo (`datos/referencia/crudos.csv`); con datos más nue
 - **5 de diciembre de 2026.** El resultado operativo se presentaba como "déficit operativo" cuando es negativo; incluye la
   depreciación, que pesa sobre todo en Mi Teleférico. EPCORO figuraba como empresa que "nunca vendió": sus ventas de oro
   al Banco Central van en otros ingresos. Cambian el catálogo, `R/calculo.R`, el informe y la figura de orígenes; las
-  cifras del artículo no cambian (la corrección del artículo está a su pie).
+  cifras del artículo no cambian.
 
 ## Licencia
 
