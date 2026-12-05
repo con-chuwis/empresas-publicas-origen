@@ -2,14 +2,19 @@
 # 2015-2025 por origen en bolivianos de 2025.
 #
 # Resultado operativo (`utilidad_operativa` de la OFEP): lo que la empresa gana o pierde con su negocio antes de
-# intereses, impuestos y otros ingresos. Cuando es negativo, es su déficit operativo. Se usa en lugar de la utilidad
-# final porque esta puede incluir transferencias del Tesoro.
+# intereses, impuestos y otros ingresos, con la depreciación incluida (la OFEP no la publica por empresa). No es el
+# "déficit operativo" en el sentido de caja, que deja fuera la depreciación. Se usa en lugar de la utilidad final
+# porque esta puede incluir transferencias del Tesoro.
 
 M <- 1e6                       # las cifras van en millones de bolivianos
 ANIO_BASE <- 2025              # bolivianos de 2025
 SERIE_ANIOS <- 2015:2025       # 2015: primer año completo con todas las nacionalizadas ya en manos del Estado
 ULTIMO_MINIMO <- 2024          # empresas con balance hasta 2024 o después (deja fuera a Entel Bolivia SAC, hasta 2020)
 SIN_VENTAS <- 0.1 * M          # "nunca vendió": menos de Bs 100.000 de ingresos en todos sus años
+# Empresas que registran sus ventas como otros ingresos. EPCORO compra oro y se lo vende al BCB: Bs 1.893 M en 2024 y
+# Bs 2.505 M en 2025 en CAL_OTROS_INGRESOS, con la compra en gastos administrativos. Su utilidad operativa ya los neta;
+# aquí solo se cuentan como ventas, para que no figure como "nunca vendió" (corrección del 05-12-2026).
+VENTAS_EN_OTROS_INGRESOS <- c("EPCORO")
 
 #' Lee todas las entradas: el XLSX de la OFEP, el IPC del INE, el catálogo y la lista de cierres.
 #' @param datos Carpeta `datos/` del repositorio.
@@ -44,16 +49,18 @@ evaluar_empresas <- function(balances, empresas, creditos, cierres) {
     r <- b[b$anio == ult, ]
     k <- empresas[empresas$sigla == r$sigla, ]
     c <- cr[cr$sigla == r$sigla, ]
+    ventas <- function(x) cero(x$ingresos_operativos) +
+      if (r$sigla %in% VENTAS_EN_OTROS_INGRESOS) cero(x$otros_ingresos) else 0
     des <- if (nrow(c)) c$desembolsado else NA_real_
     data.frame(
       sigla = r$sigla, nombre = k$nombre, nombre_completo = k$nombre_completo, que_hace = k$que_hace,
       sector = k$sector, rubro = unname(RUBROS[k$sector]), nivel = k$nivel, corporacion = k$corporacion,
       origen = k$origen, anio_creacion = k$anio_creacion, gobierno_creacion = k$gobierno_creacion, anio_dato = ult,
-      ingresos = round(cero(r$ingresos_operativos) / M, 2),
+      ingresos = round(ventas(r) / M, 2),
       resultado_operativo = round(cero(r$utilidad_operativa) / M, 2),
       utilidad_neta = round(cero(r$utilidad_neta) / M, 2),
       patrimonio = round(r$patrimonio / M, 2),
-      nunca_vendio = all(cero(b$ingresos_operativos) < SIN_VENTAS),
+      nunca_vendio = all(ventas(b) < SIN_VENTAS),
       bcb_recibido = if (nrow(c)) round(des / M, 1) else NA_real_,
       bcb_devuelto_pct = if (nrow(c) && des > 0) round(100 * c$capital_pagado / des, 1) else NA_real_,
       cuotas_bcb_2026 = if (nrow(c)) round(c$cuotas_2026 / M, 1) else NA_real_,

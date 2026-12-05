@@ -66,7 +66,9 @@ pausa entre peticiones. Si una fuente cambió, el archivo nuevo se guarda y se a
 - **Origen**: cada empresa está en uno de cinco grupos según el catálogo (`datos/curado/empresas.csv`), armado con la
   Gaceta Oficial, la Ley 466 y los sitios de las empresas.
 - **Resultado operativo** (`CAL_UTILIDAD_OPERATIVA` de la OFEP), no la utilidad final, que puede incluir transferencias
-  del Tesoro.
+  del Tesoro. Incluye la depreciación, que la OFEP no publica por empresa: no es el "déficit operativo" en el sentido de
+  caja, que la deja fuera.
+- **Ventas de EPCORO**: registra como otros ingresos lo que le vende en oro al Banco Central; se cuentan como ventas.
 - **Último balance** de cada empresa (2025; B-Agro, 2024). Entel Bolivia SAC, sin balance desde 2020, queda fuera.
 - **Sin las cuatro matrices** (YPFB, ENDE, COMIBOL y Entel) al comparar orígenes: su balance incluye parte de lo de sus
   filiales.
@@ -83,6 +85,13 @@ publicado. Resultado: 47 de 47. 46 son iguales a la diezmilésima; el crédito a
 1.108,0 en el cálculo original, por un doble redondeo de este último (se explica en el informe); las dos versiones se
 publican como "Bs 1.108 millones". La comparación solo es estricta si los archivos de `datos/crudo/` son los mismos con
 que se calculó el artículo (`datos/referencia/crudos.csv`); con datos más nuevos, la prueba se salta y avisa.
+
+## Correcciones
+
+- **5 de diciembre de 2026.** El resultado operativo se presentaba como "déficit operativo" cuando es negativo; incluye la
+  depreciación, que pesa sobre todo en Mi Teleférico. EPCORO figuraba como empresa que "nunca vendió": sus ventas de oro
+  al Banco Central van en otros ingresos. Cambian el catálogo, `R/calculo.R`, el informe y la figura de orígenes; las
+  cifras del artículo no cambian (la corrección del artículo está a su pie).
 
 ## Licencia
 

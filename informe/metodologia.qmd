@@ -106,8 +106,8 @@ tabla(data.frame(Origen = o$Var1, Empresas = o$Freq.FALSE + o$Freq.TRUE, `De ell
 ## Resultado operativo
 
 Se compara el **resultado operativo** (`CAL_UTILIDAD_OPERATIVA` de la OFEP): lo que la empresa gana o pierde con su
-negocio antes de intereses, impuestos y otros ingresos. Cuando es negativo, es su déficit operativo. No se usa la
-utilidad final porque puede incluir transferencias del Tesoro: EMAPA, por ejemplo, pierde con su operación y termina el
+negocio antes de intereses, impuestos y otros ingresos, con la depreciación incluida. No es el "déficit operativo" en el
+sentido de caja, que deja fuera la depreciación (ver Límites). No se usa la utilidad final porque puede incluir transferencias del Tesoro: EMAPA, por ejemplo, pierde con su operación y termina el
 año en positivo gracias a sus otros ingresos.
 
 ## Qué empresas entran
@@ -118,7 +118,8 @@ año en positivo gracias a sus otros ingresos.
   lo de sus filiales y sumarlas contaría dos veces.
 - Una fila de la OFEP con todas las cuentas en cero o vacías es un año en que la empresa no existía o no reportó, y se
   descarta.
-- "Nunca vendió": menos de Bs 100.000 de ingresos operativos en todos sus años.
+- "Nunca vendió": menos de Bs 100.000 de ingresos operativos en todos sus años. EPCORO registra sus ventas de oro al
+  Banco Central como otros ingresos (Bs 2.505 millones en 2025): se cuentan como ventas.
 
 ## La serie 2015-2025
 
@@ -231,7 +232,8 @@ tabla(data.frame(Cifra = d$clave, `En el artículo` = d$publicado, Referencia = 
   del servicio ni de a quién llega cada subsidio.
 - El resultado operativo incluye la depreciación (el desgaste de plantas, equipos e infraestructura), que la OFEP no
   publica por empresa. Pesa más en las que tienen mucha infraestructura: en Mi Teleférico es casi toda su pérdida de Bs
-  `r c_("op.teleferico")` millones en 2025.
+  `r c_("op.teleferico")` millones en 2025, aunque lo que cobra cubre su operación diaria (El Deber, 20-sep-2026). Aun
+  sin contar a Mi Teleférico, las creadas desde cero pierden con su operación en los 11 años de la serie.
 - La OFEP no dice a qué fecha cortan los desembolsos y pagos de su hoja de créditos (el archivo es de septiembre de 2026).
 - El origen de cada empresa es una clasificación de Con Chuwis, con la norma de creación o nacionalización como fuente
   (`datos/curado/empresas.csv`). Cambiar de grupo a una empresa cambia las sumas: el catálogo está para revisarlo.
